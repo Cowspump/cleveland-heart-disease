@@ -2,6 +2,8 @@
 
 RetakeRunners · Team 62
 
+[Инструкция на русском — публикация, запуск и демонстрация](INSTRUCTIONS.md)
+
 The exam app uses 13 measurements to predict one of five recorded classes in the UCI Cleveland dataset. Class 0 means no diagnosed heart disease in the record. Classes 1–4 are four disease categories. This is a classroom demonstration and should never be used for medical decisions.
 
 ## Run the Streamlit app
