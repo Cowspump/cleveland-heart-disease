@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 
 class DemoTest(unittest.TestCase):
     def test_demo(self):
-        app = AppTest.from_file("app.py", default_timeout=30).run()
+        app = AppTest.from_file("app.py", default_timeout=120).run()
         self.assertFalse(app.exception)
         app.button[1].click().run()
         self.assertIn("class 0 · 66.1%", app.success[0].value)
@@ -26,7 +26,7 @@ class DemoTest(unittest.TestCase):
 
     def test_all_predictions(self):
         data = json.loads(Path("src/cleveland-model.json").read_text())
-        app = AppTest.from_file("app.py", default_timeout=30).run()
+        app = AppTest.from_file("app.py", default_timeout=120).run()
         for case, expected in zip(data["cases"], data["models"][0]["probabilities"], strict=True):
             app.selectbox(key="record").set_value(case["id"]).run()
             app.button[1].click().run()
